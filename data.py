@@ -34,30 +34,34 @@ def _load(file_name: str, expected_format: int) -> dict:
 
 
 _raw_items = _load("items.json", 1)
-ITEMS = tuple(ItemData(
-    id=entry["id"],
-    name=entry["name"],
-    key=entry["key"],
-    group=entry["group"],
-    classification=entry["class"],
-    max_count=entry.get("max_count"),
-    unique=entry.get("unique", False),
-) for entry in _raw_items["items"])
+ITEMS = tuple(
+    ItemData(
+        id=entry["id"],
+        name=entry["name"],
+        key=entry["key"],
+        group=entry["group"],
+        classification=entry["class"],
+        max_count=entry.get("max_count"),
+        unique=entry.get("unique", False),
+    )
+    for entry in _raw_items["items"]
+)
 
 _raw_locations = _load("locations.json", 1)
-LOCATIONS = tuple(LocationData(
-    id=entry["id"],
-    name=entry["name"],
-    group=entry["group"],
-    missions=tuple(entry["missions"]),
-    hub=entry["hub"],
-) for entry in _raw_locations["locations"])
+LOCATIONS = tuple(
+    LocationData(
+        id=entry["id"],
+        name=entry["name"],
+        group=entry["group"],
+        missions=tuple(entry["missions"]),
+        hub=entry["hub"],
+    )
+    for entry in _raw_locations["locations"]
+)
 
 _raw_logic = _load("logic.json", 4)
-RULES: dict[int, list] = {
-    int(location_id): entry["requires"]
-    for location_id, entry in _raw_logic["locations"].items()
-}
+# Dictionary of what is required to check a given location
+RULES: dict[int, list] = {int(location_id): entry["requires"] for location_id, entry in _raw_logic["locations"].items()}
 
 ITEMS_BY_NAME = {item.name: item for item in ITEMS}
 ITEMS_BY_KEY = {item.key: item for item in ITEMS}
