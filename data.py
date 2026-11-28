@@ -1,0 +1,64 @@
+import json
+import pkgutil
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class ItemData:
+    id: int
+    name: str
+    key: str
+    group: str
+    classification: str
+    max_count: int | None = None
+    unique: bool = False
+
+
+@dataclass(frozen=True)
+class LocationData:
+    id: int
+    name: str
+    group: str
+    missions: tuple[int, ...]
+    hub: bool
+
+
+def _load(file_name: str, expected_format: int) -> dict:
+    json_data = pkgutil.get_data(__name__, f"contract/{file_name}")
+    if json_data is None:
+        raise TypeError(f"Failed to load {file_name} from contract JSON")
+    parsed_json = json.loads(json_data)
+    if parsed_json["format"] != expected_format:
+        raise ValueError(f"Invalid format {parsed_json['format']}")
+    return parsed_json
+
+
+_raw_items = _load("items.json", 1)
+ITEMS = tuple(ItemData(
+    id=entry["id"],
+    name=entry["name"],
+    key=entry["key"],
+    group=entry["group"],
+    classification=entry["class"],
+    max_count=entry.get("max_count"),
+    unique=entry.get("unique", False),
+) for entry in _raw_items["items"])
+
+_raw_locations = _load("locations.json", 1)
+LOCATIONS = tuple(LocationData(
+    id=entry["id"],
+    name=entry["name"],
+    group=entry["group"],
+    missions=tuple(entry["missions"]),
+    hub=entry["hub"],
+) for entry in _raw_locations["locations"])
+
+_raw_logic = _load("logic.json", 4)
+RULES: dict[int, list] = {
+    int(location_id): entry["requires"]
+    for location_id, entry in _raw_logic["locations"].items()
+}
+
+ITEMS_BY_NAME = {item.name: item for item in ITEMS}
+ITEMS_BY_KEY = {item.key: item for item in ITEMS}
+LOCATIONS_BY_ID = {location.id: location for location in LOCATIONS}
