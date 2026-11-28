@@ -1,6 +1,9 @@
+from collections.abc import Mapping
+from typing import Any
+
 from worlds.AutoWorld import World
 
-from . import items, locations, regions
+from . import constants, items, locations, regions, rules
 from .options import DishonoredOptions
 
 
@@ -28,3 +31,24 @@ class DishonoredWorld(World):
 
     def create_items(self) -> None:
         items.create_item_pool(self)
+
+    def set_rules(self) -> None:
+        rules.set_rules(self)
+
+    def fill_slot_data(self) -> Mapping[str, Any]:
+        settings = self.options.as_dict(
+            "location_groups",
+            "power_unlocks",
+            "randomize_blink",
+            "randomize_heart",
+            "mission_gating",
+            "goal",
+            "death_link",
+            toggles_as_bools=True,
+        )
+        settings["location_groups"] = sorted(set(settings["location_groups"]) | {"mission_completion"})
+        settings["power_unlocks"] = self.options.power_unlocks.current_key
+        settings["mission_gating"] = self.options.mission_gating.current_key
+        settings["goal"] = self.options.goal.current_key
+
+        return {"format": constants.SLOT_DATA_FORMAT, "contract_format": constants.CONTRACT_FORMAT, "options": settings}
