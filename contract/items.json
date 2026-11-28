@@ -415,7 +415,7 @@
    "name": "Progressive Bend Time",
    "key": "power_BendTime",
    "group": "powers",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GivePower",
     "power": "BendTime"
@@ -439,7 +439,7 @@
    "name": "Progressive Blood Thirsty",
    "key": "power_BloodThirsty",
    "group": "powers",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GivePower",
     "power": "BloodThirsty"
@@ -451,7 +451,7 @@
    "name": "Progressive Dark Vision",
    "key": "power_DarkVision",
    "group": "powers",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GivePower",
     "power": "DarkVision"
@@ -463,7 +463,7 @@
    "name": "Progressive Devouring Swarm",
    "key": "power_DevouringSwarm",
    "group": "powers",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GivePower",
     "power": "DevouringSwarm"
@@ -475,7 +475,7 @@
    "name": "Progressive Possession",
    "key": "power_Possession",
    "group": "powers",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GivePower",
     "power": "Possession"
@@ -487,7 +487,7 @@
    "name": "Progressive Shadow Kill",
    "key": "power_ShadowKill",
    "group": "powers",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GivePower",
     "power": "ShadowKill"
@@ -499,7 +499,7 @@
    "name": "Progressive Vitality",
    "key": "power_Vitality",
    "group": "powers",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GivePower",
     "power": "Vitality"
@@ -511,7 +511,7 @@
    "name": "Progressive Windblast",
    "key": "power_Windblast",
    "group": "powers",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GivePower",
     "power": "Windblast"
@@ -957,7 +957,7 @@
    "name": "Crossbow",
    "key": "weapon_Crossbow",
    "group": "weapons",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GiveWeapon",
     "weapon": "Crossbow"
@@ -969,7 +969,7 @@
    "name": "Grenades",
    "key": "weapon_Grenade",
    "group": "weapons",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GiveWeapon",
     "weapon": "Grenade"
@@ -981,7 +981,7 @@
    "name": "Pistol",
    "key": "weapon_Pistol",
    "group": "weapons",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GiveWeapon",
     "weapon": "Pistol"
@@ -993,7 +993,7 @@
    "name": "Springrazor",
    "key": "weapon_SpringRazor",
    "group": "weapons",
-   "class": "progression",
+   "class": "useful",
    "grant": {
     "call": "GiveWeapon",
     "weapon": "SpringRazor"
