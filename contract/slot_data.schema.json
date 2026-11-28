@@ -16,7 +16,7 @@
     },
     "options": {
       "type": "object",
-      "required": ["location_groups", "power_unlocks", "randomize_blink", "mission_gating", "death_link", "goal"],
+      "required": ["location_groups", "power_unlocks", "randomize_blink", "randomize_heart", "mission_gating", "death_link", "goal"],
       "additionalProperties": false,
       "properties": {
         "location_groups": {
@@ -37,6 +37,10 @@
         "randomize_blink": {
           "type": "boolean",
           "description": "true (only with power_unlocks = items): Blink level 1 is a multiworld item too, the mod skips the Outsider dream and sends the dream's locations when the player wakes for the Campbell mission. false: the dream plays and gives Blink as usual."
+        },
+        "randomize_heart": {
+          "type": "boolean",
+          "description": "true: the Heart is a multiworld item and the game's own gifts of it are withheld. false: the game gives the Heart as usual."
         },
         "mission_gating": {
           "enum": ["none", "replays", "missions"],
