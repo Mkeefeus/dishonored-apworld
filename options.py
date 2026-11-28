@@ -25,7 +25,8 @@ class PowerUnlocks(Choice):
 
 class RandomizeBlink(Toggle):
     """Whether or not to randomize blink level 1 as a multiworld item.
-    If enabled, the outsider dream will be skipped."""
+    If enabled, the outsider dream will be skipped.
+    Requires power_unlocks to be set to items."""
 
     display_name = "Randomize Blink"
 

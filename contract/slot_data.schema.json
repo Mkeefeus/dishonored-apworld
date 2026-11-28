@@ -36,7 +36,7 @@
         },
         "randomize_blink": {
           "type": "boolean",
-          "description": "true: Blink level 1 is a multiworld item (level 2 follows power_unlocks), the mod skips the Outsider dream and sends the dream's locations when the player wakes for the Campbell mission. false: the dream plays and gives Blink as usual."
+          "description": "true (only with power_unlocks = items): Blink level 1 is a multiworld item too, the mod skips the Outsider dream and sends the dream's locations when the player wakes for the Campbell mission. false: the dream plays and gives Blink as usual."
         },
         "mission_gating": {
           "enum": ["none", "replays", "missions"],
