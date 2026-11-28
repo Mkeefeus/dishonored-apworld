@@ -1,0 +1,200 @@
+{
+ "format": 4,
+ "term_types": [
+  "power",
+  "weapon",
+  "key",
+  "story",
+  "coins"
+ ],
+ "locations": {
+  "10000": {
+   "name": "Prison - Complete",
+   "requires": [
+    "key:corvos_cell_key",
+    "key:yard_walkway_key",
+    "story:clockwork_explosive",
+    "key:dunwall_sewer_gate_key"
+   ]
+  },
+  "10001": {
+   "name": "Prison - Discovered the Hermit's Room",
+   "requires": [
+    "key:corvos_cell_key",
+    "key:yard_walkway_key",
+    "story:clockwork_explosive",
+    "key:dunwall_sewer_gate_key"
+   ]
+  },
+  "10002": {
+   "name": "Prison - Found the Sunken Treasure",
+   "requires": [
+    "key:corvos_cell_key",
+    "key:yard_walkway_key",
+    "story:clockwork_explosive",
+    "key:dunwall_sewer_gate_key"
+   ]
+  },
+  "10003": {
+   "name": "Prison - Ghost",
+   "requires": [
+    "key:corvos_cell_key",
+    "key:yard_walkway_key",
+    "story:clockwork_explosive",
+    "key:dunwall_sewer_gate_key"
+   ]
+  },
+  "10004": {
+   "name": "Prison - No Kills",
+   "requires": [
+    "key:corvos_cell_key",
+    "key:yard_walkway_key",
+    "story:clockwork_explosive",
+    "key:dunwall_sewer_gate_key"
+   ]
+  },
+  "10005": {
+   "name": "Prison - Opened Jelly's Safe",
+   "requires": [
+    "key:corvos_cell_key",
+    "key:yard_walkway_key",
+    "story:clockwork_explosive",
+    "key:dunwall_sewer_gate_key"
+   ]
+  },
+  "10006": {
+   "name": "Prison - Rune",
+   "requires": []
+  },
+  "10007": {
+   "name": "Overseer - Bone Charm 1",
+   "requires": [
+    "power:Blink"
+   ]
+  },
+  "10008": {
+   "name": "Overseer - Bone Charm 2",
+   "requires": []
+  },
+  "10009": {
+   "name": "Overseer - Bone Charm 3",
+   "requires": []
+  },
+  "10010": {
+   "name": "Overseer - Bone Charm 4",
+   "requires": []
+  },
+  "10011": {
+   "name": "Overseer - Bone Charm 5",
+   "requires": []
+  },
+  "10012": {
+   "name": "Overseer - Branded Campbell As A Heretic",
+   "requires": []
+  },
+  "10013": {
+   "name": "Overseer - Complete",
+   "requires": []
+  },
+  "10014": {
+   "name": "Overseer - Ghost",
+   "requires": []
+  },
+  "10015": {
+   "name": "Overseer - Granny Rags' first gift",
+   "requires": []
+  },
+  "10016": {
+   "name": "Overseer - Granny Rags' second gift",
+   "requires": [
+    {
+     "any_of": [
+      "key:galvani_lab_key",
+      "key:galvani_building_key",
+      "power:Blink",
+      "power:Agility"
+     ]
+    }
+   ]
+  },
+  "10017": {
+   "name": "Overseer - Helped Granny Infect the Bottle Street Gang",
+   "requires": [
+    {
+     "any_of": [
+      "key:galvani_lab_key",
+      "key:galvani_building_key",
+      "power:Blink",
+      "power:Agility"
+     ]
+    }
+   ]
+  },
+  "10018": {
+   "name": "Overseer - No Kills",
+   "requires": []
+  },
+  "10019": {
+   "name": "Overseer - Outsider Shrine",
+   "requires": []
+  },
+  "10020": {
+   "name": "Overseer - Painting, Isometry No Bottle",
+   "requires": []
+  },
+  "10021": {
+   "name": "Overseer - Poisoned High Overseer Campbell",
+   "requires": []
+  },
+  "10022": {
+   "name": "Overseer - Rescued Griff the Scavenger",
+   "requires": []
+  },
+  "10023": {
+   "name": "Overseer - Rune 1",
+   "requires": []
+  },
+  "10024": {
+   "name": "Overseer - Rune 2",
+   "requires": []
+  },
+  "10025": {
+   "name": "Overseer - Rune 3",
+   "requires": []
+  },
+  "10026": {
+   "name": "Overseer - Rune 4",
+   "requires": []
+  },
+  "10027": {
+   "name": "Overseer - Rune 5",
+   "requires": []
+  },
+  "10028": {
+   "name": "Overseer - Saved Captain Curnow",
+   "requires": []
+  },
+  "10029": {
+   "name": "Overseer - Saved Elsa from Zealous Overseers",
+   "requires": []
+  },
+  "10030": {
+   "name": "Overseer/Golden Cat - Griff Shop, Blueprint: Lens Magnification",
+   "requires": [
+    "coins:200"
+   ]
+  },
+  "10031": {
+   "name": "Bridge - Blueprint, Health Potion",
+   "requires": [
+    "coins:200"
+   ]
+  },
+  "10032": {
+   "name": "Overseer - Blueprint, Armor Increase",
+   "requires": [
+    "key:workshop_chest_key"
+   ]
+  }
+ }
+}
