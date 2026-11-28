@@ -34,21 +34,26 @@ def create_item_pool(world: "DishonoredWorld") -> None:
     pool: list[DishonoredItem] = []
     options = world.options
     powers_as_items = options.power_unlocks.current_key == "items"
+    # Phase 1: All seeds MUST have these items, dependent on settings
     for item in ITEMS:
         if item.key == "power_Blink":
             # If blink is randomized (value = 1) then 2 progressive blinks will exist.
             # Otherwise only one, unless runes are used in which case 0
             copies = options.randomize_blink.value + int(powers_as_items)
-        elif item.group == "powers":
-            copies = (item.max_count or 0) if powers_as_items else 0
-        elif item.group == "weapons":
-            copies = 1
+        elif item.key == "power_Agility":
+            copies = int(powers_as_items)
         elif item.key == "mission_1":
             copies = 1 if options.mission_gating.current_key != "none" else 0
         else:
             copies = 0
         pool.extend(world.create_item(item.name) for _ in range(copies))
+    # TODO
+    # Check slots remaining before phase 2
+    # Phase 2: Optional but non filler/trap items
+    # Check slots remaining before phase 3
+    # Phase 3: Traps and Filler
     spots = len(world.multiworld.get_unfilled_locations(world.player))
+
     if len(pool) > spots:
         raise OptionError("More pool items than locations available. Consider adding more location groups")
     pool.extend(_create_filler(world) for _ in range(spots - len(pool)))
