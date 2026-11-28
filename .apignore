@@ -1,0 +1,6 @@
+.vscode/
+ruff.toml
+.gitignore
+.gitattributes
+.stignore
+.stfolder/

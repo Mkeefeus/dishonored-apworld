@@ -1,0 +1,7 @@
+line-length = 120
+indent-width = 4
+target-version = "py312"
+
+[lint]
+select = ["B", "C", "E", "F", "W", "I", "N", "Q", "UP", "RET", "RSE", "RUF", "ISC", "PLC", "PLE", "PLW", "T20", "PERF"]
+ignore = ["B011", "C901", "N818", "PLC0415", "PLC1802", "PLC1901", "PLE1141", "UP015"]
