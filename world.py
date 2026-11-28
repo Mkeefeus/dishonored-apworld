@@ -21,3 +21,10 @@ class DishonoredWorld(World):
 
     def create_regions(self) -> None:
         regions.create_regions(self)
+
+    def generate_early(self) -> None:
+        if self.options.power_unlocks != self.options.power_unlocks.option_items:
+            self.options.randomize_blink.value = 0
+
+    def create_items(self) -> None:
+        items.create_item_pool(self)
