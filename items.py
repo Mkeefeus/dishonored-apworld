@@ -4,7 +4,7 @@ from BaseClasses import Item, ItemClassification
 
 from Options import OptionError
 
-from .data import ITEMS, ITEMS_BY_NAME
+from .data import ITEMS, ITEMS_BY_NAME, ItemData
 
 if TYPE_CHECKING:
     from .world import DishonoredWorld
@@ -31,30 +31,42 @@ def _create_filler(world: "DishonoredWorld") -> DishonoredItem:
 
 
 def create_item_pool(world: "DishonoredWorld") -> None:
-    pool: list[DishonoredItem] = []
     options = world.options
     powers_as_items = options.power_unlocks.current_key == "items"
-    # Phase 1: All seeds MUST have these items, dependent on settings
-    for item in ITEMS:
-        if item.key == "power_Blink":
-            # If blink is randomized (value = 1) then 2 progressive blinks will exist.
-            # Otherwise only one, unless runes are used in which case 0
-            copies = options.randomize_blink.value + int(powers_as_items)
-        elif item.key == "power_Agility":
-            copies = int(powers_as_items)
-        elif item.key == "mission_1":
-            copies = 1 if options.mission_gating.current_key != "none" else 0
-        else:
-            copies = 0
-        pool.extend(world.create_item(item.name) for _ in range(copies))
-    # TODO
-    # Check slots remaining before phase 2
-    # Phase 2: Optional but non filler/trap items
-    # Check slots remaining before phase 3
-    # Phase 3: Traps and Filler
-    spots = len(world.multiworld.get_unfilled_locations(world.player))
 
-    if len(pool) > spots:
+    # Sort every item's copies into required and optional
+    required: list[ItemData] = []
+    optional: list[ItemData] = []
+    # TODO: add missing non-filler items (final product)
+    for item in ITEMS:
+        must = 0
+        may = 0
+        if item.key == "power_Blink":
+            # Randomized blink adds rank 1, items mode adds rank 2
+            must = options.randomize_blink.value + int(powers_as_items)
+        elif item.key == "power_Agility":
+            must = int(powers_as_items)  # rank 1
+            may = int(powers_as_items)  # rank 2
+        elif item.group == "powers":
+            may = (item.max_count or 0) if powers_as_items else 0
+        elif item.group == "weapons":
+            may = 1
+        elif item.key == "mission_1":
+            must = int(options.mission_gating.current_key != "none")
+        required.extend([item] * must)
+        optional.extend([item] * may)
+
+    spots = len(world.multiworld.get_unfilled_locations(world.player))
+    if len(required) > spots:
         raise OptionError("More pool items than locations available. Consider adding more location groups")
+
+    # Phase 1: required items
+    pool = [world.create_item(item.name) for item in required]
+
+    # Phase 2: as many optional items as fit
+    world.random.shuffle(optional)
+    pool.extend(world.create_item(item.name) for item in optional[: spots - len(pool)])
+
+    # Phase 4: filler TODO traps
     pool.extend(_create_filler(world) for _ in range(spots - len(pool)))
     world.multiworld.itempool += pool
