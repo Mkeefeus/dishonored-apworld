@@ -2,6 +2,8 @@ import json
 import pkgutil
 from dataclasses import dataclass
 
+from .constants import CONTRACT_FORMAT
+
 
 @dataclass(frozen=True)
 class ItemData:
@@ -33,7 +35,7 @@ def _load(file_name: str, expected_format: int) -> dict:
     return parsed_json
 
 
-_raw_items = _load("items.json", 1)
+_raw_items = _load("items.json", CONTRACT_FORMAT)
 ITEMS = tuple(
     ItemData(
         id=entry["id"],
@@ -47,7 +49,7 @@ ITEMS = tuple(
     for entry in _raw_items["items"]
 )
 
-_raw_locations = _load("locations.json", 1)
+_raw_locations = _load("locations.json", CONTRACT_FORMAT)
 LOCATIONS = tuple(
     LocationData(
         id=entry["id"],
@@ -61,7 +63,9 @@ LOCATIONS = tuple(
 
 _raw_logic = _load("logic.json", 4)
 # Dictionary of what is required to check a given location
-RULES: dict[int, list] = {int(location_id): entry["requires"] for location_id, entry in _raw_logic["locations"].items()}
+RULES: dict[int, list[str | dict]] = {
+    int(location_id): entry["requires"] for location_id, entry in _raw_logic["locations"].items()
+}
 
 ITEMS_BY_NAME = {item.name: item for item in ITEMS}
 ITEMS_BY_KEY = {item.key: item for item in ITEMS}
