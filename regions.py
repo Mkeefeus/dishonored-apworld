@@ -3,12 +3,20 @@ from typing import TYPE_CHECKING
 from BaseClasses import Region
 
 from .constants import Connections, Events, Regions
-from .data import LOCATIONS_BY_ID, RULES
+from .data import LOCATIONS_BY_ID, RULES, LocationData
 from .items import DishonoredItem
 from .locations import DishonoredLocation
 
 if TYPE_CHECKING:
+    from .options import DishonoredOptions
     from .world import DishonoredWorld
+
+
+def is_location_enabled(location: LocationData, options: "DishonoredOptions") -> bool:
+    """Whether the player's options allow a location"""
+    if location.group not in options.location_groups.value and location.group != "mission_completion":
+        return False
+    return location.dlc is None or bool(options.void_walkers_arsenal)
 
 
 def create_regions(world: "DishonoredWorld") -> None:
@@ -22,7 +30,7 @@ def create_regions(world: "DishonoredWorld") -> None:
     missions = {0: prison, 1: overseer}
     for location_id in RULES:
         location = LOCATIONS_BY_ID[location_id]
-        if location.group not in world.options.location_groups.value and location.group != "mission_completion":
+        if not is_location_enabled(location, world.options):
             continue
         region = missions[min(location.missions)]
         region.add_locations({location.name: location_id}, DishonoredLocation)

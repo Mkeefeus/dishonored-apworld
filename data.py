@@ -14,6 +14,7 @@ class ItemData:
     classification: str
     max_count: int | None = None
     unique: bool = False
+    dlc: str | None = None
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,8 @@ class LocationData:
     group: str
     missions: tuple[int, ...]
     hub: bool
+    vanilla_item: str | None = None
+    dlc: str | None = None
 
 
 def _load(file_name: str, expected_format: int) -> dict:
@@ -45,6 +48,7 @@ ITEMS = tuple(
         classification=entry["class"],
         max_count=entry.get("max_count"),
         unique=entry.get("unique", False),
+        dlc=entry.get("dlc"),
     )
     for entry in _raw_items["items"]
 )
@@ -57,6 +61,8 @@ LOCATIONS = tuple(
         group=entry["group"],
         missions=tuple(entry["missions"]),
         hub=entry["hub"],
+        vanilla_item=entry["vanilla_item"],
+        dlc=entry.get("dlc"),
     )
     for entry in _raw_locations["locations"]
 )
@@ -70,3 +76,4 @@ RULES: dict[int, list[str | dict]] = {
 ITEMS_BY_NAME = {item.name: item for item in ITEMS}
 ITEMS_BY_KEY = {item.key: item for item in ITEMS}
 LOCATIONS_BY_ID = {location.id: location for location in LOCATIONS}
+LOCATIONS_BY_NAME = {location.name: location for location in LOCATIONS}

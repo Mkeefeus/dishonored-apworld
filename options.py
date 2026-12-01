@@ -37,6 +37,14 @@ class RandomizeHeart(Toggle):
     display_name = "Randomize Heart"
 
 
+class VoidWalkersArsenal(Toggle):
+    """Whether the Void Walker's Arsenal bone charms in the hub are locations, and can be in the item pool.
+    Only enable this if you own the DLC.
+    Requires location_groups to include charms."""
+
+    display_name = "Void Walker's Arsenal"
+
+
 class MissionGating(Choice):
     """Should missions and or mission replays be gated behind a multiworld item?"""
 
@@ -61,6 +69,7 @@ class DishonoredOptions(PerGameCommonOptions):
     power_unlocks: PowerUnlocks
     randomize_blink: RandomizeBlink
     randomize_heart: RandomizeHeart
+    void_walkers_arsenal: VoidWalkersArsenal
     mission_gating: MissionGating
     goal: Goal
     death_link: DeathLink

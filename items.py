@@ -4,7 +4,7 @@ from BaseClasses import Item, ItemClassification
 
 from Options import OptionError
 
-from .data import ITEMS, ITEMS_BY_NAME, ItemData
+from .data import ITEMS, ITEMS_BY_NAME, LOCATIONS_BY_NAME, ItemData
 
 if TYPE_CHECKING:
     from .world import DishonoredWorld
@@ -30,11 +30,23 @@ def _create_filler(world: "DishonoredWorld") -> DishonoredItem:
     return world.create_item(world.get_filler_item_name())
 
 
+def get_charm_copies(dlc_charms: set[str]) -> list[ItemData]:
+    """Every bone charm that can be in the pool, with two copies of each progressive one.
+
+    ``dlc_charms`` holds the keys of the DLC charms to include.
+    """
+    charms: list[ItemData] = []
+    for item in ITEMS:
+        if item.group == "charms" and (item.dlc is None or item.key in dlc_charms):
+            charms.extend([item] * (item.max_count or 1))
+    return charms
+
+
 def create_item_pool(world: "DishonoredWorld") -> None:
     options = world.options
     powers_as_items = options.power_unlocks.current_key == "items"
 
-    # Sort every item's copies into required and optional
+    # Sort every item's copies into required and optional. Charms are added in phase 3
     required: list[ItemData] = []
     optional: list[ItemData] = []
     # TODO: add missing non-filler items (final product)
@@ -56,7 +68,8 @@ def create_item_pool(world: "DishonoredWorld") -> None:
         required.extend([item] * must)
         optional.extend([item] * may)
 
-    spots = len(world.multiworld.get_unfilled_locations(world.player))
+    locations = world.multiworld.get_unfilled_locations(world.player)
+    spots = len(locations)
     if len(required) > spots:
         raise OptionError("More pool items than locations available. Consider adding more location groups")
 
@@ -66,6 +79,20 @@ def create_item_pool(world: "DishonoredWorld") -> None:
     # Phase 2: as many optional items as fit
     world.random.shuffle(optional)
     pool.extend(world.create_item(item.name) for item in optional[: spots - len(pool)])
+
+    # Phase 3: charms, after the optional items so they cannot push those out
+    # Charms are only items if they are also locations. If not, their pickups give the game's own charms, which can
+    # conflict with these items. A random charm can be in any random pickup, so the limit is one for each charm
+    # location. A DLC charm is always in the same pickup, so that pickup has to be a location
+    charm_locations = [
+        location for location in (LOCATIONS_BY_NAME[spot.name] for spot in locations) if location.group == "charms"
+    ]
+    charm_limit = len(charm_locations)
+    charms = get_charm_copies(
+        {location.vanilla_item for location in charm_locations if location.dlc and location.vanilla_item}
+    )
+    world.random.shuffle(charms)
+    pool.extend(world.create_item(item.name) for item in charms[: min(charm_limit, spots - len(pool))])
 
     # Phase 4: filler TODO traps
     pool.extend(_create_filler(world) for _ in range(spots - len(pool)))
